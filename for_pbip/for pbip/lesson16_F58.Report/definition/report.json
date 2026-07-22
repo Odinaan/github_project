@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.101",
+        "report": "2.0.101",
+        "page": "1.3.101"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "background6579258047387071.png",
+          "path": "background6579258047387071.png",
+          "type": "Image"
+        },
+        {
+          "name": "background6590986410226322.png",
+          "path": "background6590986410226322.png",
+          "type": "Image"
+        },
+        {
+          "name": "bills5158415550264419.png",
+          "path": "bills5158415550264419.png",
+          "type": "Image"
+        },
+        {
+          "name": "card5089975792292332.png",
+          "path": "card5089975792292332.png",
+          "type": "Image"
+        },
+        {
+          "name": "clock8298578610087023.png",
+          "path": "clock8298578610087023.png",
+          "type": "Image"
+        },
+        {
+          "name": "doctor5795972658042167.png",
+          "path": "doctor5795972658042167.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon_Blue06428911176704499.png",
+          "path": "Filter_Icon_Blue06428911176704499.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon557361612843798.png",
+          "path": "Filter_Icon557361612843798.png",
+          "type": "Image"
+        },
+        {
+          "name": "hospital_(1)23185293321075384.png",
+          "path": "hospital_(1)23185293321075384.png",
+          "type": "Image"
+        },
+        {
+          "name": "hospital_(2)7362296549486294.png",
+          "path": "hospital_(2)7362296549486294.png",
+          "type": "Image"
+        },
+        {
+          "name": "insurance-coverage19294428396976526.png",
+          "path": "insurance-coverage19294428396976526.png",
+          "type": "Image"
+        },
+        {
+          "name": "medical7692330249854905.png",
+          "path": "medical7692330249854905.png",
+          "type": "Image"
+        },
+        {
+          "name": "reputation_(1)3003248214183848.png",
+          "path": "reputation_(1)3003248214183848.png",
+          "type": "Image"
+        },
+        {
+          "name": "tool_(1)7315447424978425.png",
+          "path": "tool_(1)7315447424978425.png",
+          "type": "Image"
+        },
+        {
+          "name": "tool11057551971345247.png",
+          "path": "tool11057551971345247.png",
+          "type": "Image"
+        },
+        {
+          "name": "uz_(2)7475684855555533.json",
+          "path": "uz_(2)7475684855555533.json",
+          "type": "ShapeMap"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

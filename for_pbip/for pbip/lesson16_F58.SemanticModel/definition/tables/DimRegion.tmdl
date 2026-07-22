@@ -1,0 +1,68 @@
+table DimRegion
+	lineageTag: a89695ae-4f8a-44f3-8755-8cf48d441f37
+
+	column 'RegionID (PK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 425de296-bc82-4876-a0a5-2f62bb0d1a09
+		summarizeBy: none
+		sourceColumn: RegionID (PK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: d98591e6-7587-447f-9d1d-c1d59686f920
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e46e401-a200-4706-8f8a-01935fde9c9b
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+	column CenterCity
+		dataType: string
+		lineageTag: b1f0cf24-a541-4e61-a378-cab25e8622b8
+		summarizeBy: none
+		sourceColumn: CenterCity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Acer\Desktop\f57\Power BI\lesson16\medicine_data.xlsx"), null, true),
+				    DimRegion_Sheet = Source{[Item="DimRegion",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimRegion_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"RegionID (PK)", Int64.Type}, {"RegionName", type text}, {"Population", Int64.Type}, {"CenterCity", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","Qoraqalpogʻiston Respublikasi","Republic of Karakalpakstan",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Qoraqalpog'iston Respublikasi","Republic of Karakalpakstan",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Xorazm viloyati","Khorezm region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Buxoro viloyati","Bukhara region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Surxondaryo viloyati","Surkhandarya region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","Qashqadaryo viloyati","Kashkadarya province",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","Samarqand viloyati","Samarkand region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","Navoiy viloyati","Navoi region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","Jizzax viloyati","Jizzakh region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","Sirdaryo viloyati","Syrdarya region",Replacer.ReplaceValue,{"RegionName"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","","Andijan region",Replacer.ReplaceValue,{"RegionName"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","Farg'ona viloyati","Fergana region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value12" = Table.ReplaceValue(#"Replaced Value11","Toshkent viloyati","Tashkent region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value13" = Table.ReplaceValue(#"Replaced Value12","Namangan viloyati","Namangan region",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value14" = Table.ReplaceValue(#"Replaced Value13","Toshkent shahri","Tashkent city",Replacer.ReplaceText,{"RegionName"}),
+				    #"Replaced Value15" = Table.ReplaceValue(#"Replaced Value14","Andijon viloyati","Andijan region",Replacer.ReplaceText,{"RegionName"})
+				in
+				    #"Replaced Value15"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

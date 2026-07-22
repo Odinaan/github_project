@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 144.80000305175781,
+        "y": 164.80000305175781
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 938.31128054864757,
+            "y": 79.198064795137839
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "4d28563f-74db-478c-a148-416028ef8de3",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 392.00792221628285,
+            "y": -50
+          },
+          "nodeIndex": "DimDisease",
+          "nodeLineageTag": "c253c519-1e3f-49c6-b0c2-2beaeeddfec3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 235.79751568661675,
+            "y": 259.19103029715023
+          },
+          "nodeIndex": "DimDoctor",
+          "nodeLineageTag": "a704b39d-48ac-4fde-876a-c362a467a7b4",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 500.2445012647687,
+            "y": 538.344888189663
+          },
+          "nodeIndex": "DimHospital",
+          "nodeLineageTag": "fe7dff98-6f08-465f-9d61-b3bdad4d18e0",
+          "size": {
+            "height": 273,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 789.69826412658335,
+            "y": 559.10736392389435
+          },
+          "nodeIndex": "DimRegion",
+          "nodeLineageTag": "a89695ae-4f8a-44f3-8755-8cf48d441f37",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 51.980555817206323
+          },
+          "nodeIndex": "DimSpecialty",
+          "nodeLineageTag": "aed9c422-504e-4693-8234-43d18570ef57",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 648.37417038094532,
+            "y": 165.23149604923071
+          },
+          "nodeIndex": "FactVisits",
+          "nodeLineageTag": "33451611-60c7-4cdd-921f-5c7c7c677a29",
+          "size": {
+            "height": 344,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1172.3112805486476,
+            "y": 378.67244409483152
+          },
+          "nodeIndex": "Measures (2)",
+          "nodeLineageTag": "257ee004-4cdc-414b-af1d-088122eb5949",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

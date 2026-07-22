@@ -1,0 +1,58 @@
+table DimDisease
+	lineageTag: c253c519-1e3f-49c6-b0c2-2beaeeddfec3
+
+	column 'DiseaseID (PK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: fb9b7199-d675-4d4a-83c5-b70b5d906bef
+		summarizeBy: none
+		sourceColumn: DiseaseID (PK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiseaseName
+		dataType: string
+		lineageTag: 077428b7-3a32-42cc-a278-fc258718862f
+		summarizeBy: none
+		sourceColumn: DiseaseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ICD10Code
+		dataType: string
+		lineageTag: 9398558f-0988-4453-b981-50c68f32db64
+		summarizeBy: none
+		sourceColumn: ICD10Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SpecialtyID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 41b108d2-ed83-4734-aa25-c1e144b1a147
+		summarizeBy: none
+		sourceColumn: SpecialtyID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		dataType: string
+		lineageTag: 95a8e0c6-f731-477c-8381-ea53f2e06f44
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDisease = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Acer\Desktop\f57\Power BI\lesson16\medicine_data.xlsx"), null, true),
+				    DimDisease_Sheet = Source{[Item="DimDisease",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimDisease_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DiseaseID (PK)", Int64.Type}, {"DiseaseName", type text}, {"ICD10Code", type text}, {"SpecialtyID (FK)", Int64.Type}, {"Severity", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
