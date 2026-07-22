@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ru-RU
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimDisease","DimDate","DimDoctor","DimHospital","DimRegion","DimSpecialty","FactVisits","Measures (2)"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table DimDisease
+ref table DimDate
+ref table DateTableTemplate_1194c8d5-906e-41e5-b041-4aab6aed8e50
+ref table LocalDateTable_78d898f7-a60f-4ea2-8b29-6eaacd78519f
+ref table DimDoctor
+ref table DimHospital
+ref table DimRegion
+ref table DimSpecialty
+ref table FactVisits
+ref table 'Measures (2)'
+
+ref cultureInfo en-US
+

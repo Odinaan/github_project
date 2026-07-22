@@ -1,0 +1,240 @@
+table 'Measures (2)'
+	lineageTag: 257ee004-4cdc-414b-af1d-088122eb5949
+
+	measure 'Date information' = ```
+			"Data From:
+			" & FORMAT(MIN(DimDate[Date]), "mmm dd yyyy") & "-" & FORMAT(MAX(DimDate[Date]), "mmm dd yyyy") 
+			```
+		lineageTag: d8596331-d876-44c6-9e22-ce7250d31185
+
+	measure 'Total Visites' = COUNTROWS(FactVisits)
+		formatString: 0
+		lineageTag: cf8b65bc-cba0-419f-ad92-0e22bd06bf87
+
+	measure LYVisites =
+			
+			CALCULATE(
+			    [Total Visites],
+			    SAMEPERIODLASTYEAR(DimDate[Date])
+			)
+		formatString: 0
+		lineageTag: 4a509373-716f-4386-88e3-d8287738471f
+
+	measure YoYVisites =
+			
+			DIVIDE(
+			    [Total Visites] - [LYVisites],
+			    [LYVisites]
+			)
+		lineageTag: aa5eefee-7d10-4274-8bcb-bffac864b6e4
+
+	measure YoYVisitesFormatted =
+			
+			SWITCH(
+			    TRUE(),
+			    [YoYVisites] > 0, "o'tgan yil:  " & FORMAT([YoYVisites], "0.00%") & " ▲",
+			    [YoYVisites] = 0, "o'tgan yil:  " & FORMAT([YoYVisites], "0.00%") & " =",
+			    [YoYVisites] < 0, "o'tgan yil:  " & FORMAT([YoYVisites], "0.00%") & " ▼"
+			)
+		lineageTag: 217e1d3d-43dd-42f9-b5ec-bd8058f8676e
+
+	measure 'Total Cost' = SUM(FactVisits[TreatmentCost_UZS])
+		formatString: 0
+		lineageTag: 61c72eed-0082-4e98-8538-7e1599f0adb6
+
+	measure LYCost =
+			
+			CALCULATE(
+			    [Total Cost],
+			    SAMEPERIODLASTYEAR(DimDate[Date])
+			)
+		formatString: 0
+		lineageTag: 1fc43175-2a14-4b87-9f74-9f6bb1f46fa6
+
+	measure YoYCost =
+			
+			DIVIDE(
+			    [Total Cost] - [LYCost],
+			    [LYCost]
+			)
+		lineageTag: 5669108a-a762-4db5-9e2e-adcc650ab056
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure YoYCostFormatted =
+			
+			SWITCH(
+			    TRUE(),
+			    [YoYCost] > 0, "o'tgan yil:  " & FORMAT([YoYCost], "0.00%") & " ▲",
+			    [YoYCost] = 0, "o'tgan yil:  " & FORMAT([YoYCost], "0.00%") & " =",
+			    [YoYCost] < 0, "o'tgan yil:  " & FORMAT([YoYCost], "0.00%") & " ▼"
+			)
+		lineageTag: 04073ce8-4abd-4b44-889b-817773cf3658
+
+	measure 'Average Satisfaction' = AVERAGE(FactVisits[SatisfactionRating])
+		lineageTag: c87f129c-705c-4132-be5c-01b023739011
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYSatisfaction =
+			
+			CALCULATE(
+			    [Average Satisfaction],
+			    SAMEPERIODLASTYEAR(DimDate[Date])
+			)
+		lineageTag: 7e6f4339-3079-4b74-ae05-9112059439c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure YoYSatisfaction =
+			
+			DIVIDE(
+			    [Average Satisfaction] - [LYSatisfaction],
+			    [LYSatisfaction]
+			)
+		lineageTag: dc45f5a1-3a30-49b4-9c6b-0b5e4d409a2c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure YoYSatisfactionFormatted =
+			
+			SWITCH(
+			    TRUE(),
+			    [YoYSatisfaction] > 0, "o'tgan yil:  " & FORMAT([YoYSatisfaction], "0.00%") & " ▲",
+			    [YoYSatisfaction] = 0, "o'tgan yil:  " & FORMAT([YoYSatisfaction], "0.00%") & " =",
+			    [YoYSatisfaction] < 0, "o'tgan yil:  " & FORMAT([YoYSatisfaction], "0.00%") & " ▼"
+			)
+		lineageTag: 89fa1807-a634-431f-a369-118d118dcc24
+
+	measure ICP =
+			DIVIDE(
+			    SUM(FactVisits[InsuranceCovered_UZS]),
+			    SUM( FactVisits[TreatmentCost_UZS]),
+			    0
+			)
+		lineageTag: 499f7656-7871-4db2-a9aa-7e557e0272a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYICP =
+			
+			CALCULATE(
+			    [ICP],
+			    SAMEPERIODLASTYEAR(DimDate[Date])
+			)
+		lineageTag: 127290d5-b2ef-4683-97b3-7c09112fd3cc
+
+	measure YoYICP =
+			
+			DIVIDE(
+			    [ICP] - [LYICP],
+			    [LYICP]
+			)
+		lineageTag: d49e700e-122e-4820-9f2a-1b8f1c16e59a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure YoYICPFormatted =
+			
+			SWITCH(
+			    TRUE(),
+			    [YoYICP] > 0, "o'tgan yil:  " & FORMAT([YoYICP], "0.00%") & " ▲",
+			    [YoYICP] = 0, "o'tgan yil:  " & FORMAT([YoYICP], "0.00%") & " =",
+			    [YoYICP] < 0, "o'tgan yil:  " & FORMAT([YoYICP], "0.00%") & " ▼"
+			)
+		lineageTag: 807563b2-e753-4717-ba2d-4e9a4c3eb48c
+
+	measure 'Average Visit Duration' = FORMAT(AVERAGE(FactVisits[VisitDurationMin]), "0 min")
+		lineageTag: fd79288e-e641-42bd-b49e-27a743d359c7
+
+	measure 'Active Doctors' =
+			
+			DISTINCTCOUNT(FactVisits[DoctorID (FK)])
+		formatString: 0
+		lineageTag: b9288419-043a-4786-ae91-640d981158ec
+
+	measure 'Average Bed Occupancy' =
+			
+			AVERAGEX(
+			    DimHospital,
+			    DIVIDE(
+			        DimHospital[BedCount],
+			        CALCULATE(COUNTROWS(FactVisits)),
+			        0
+			    )
+			)
+		lineageTag: 527bc936-8878-4162-b946-d02d60eabad2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Most Common Disease' =
+			
+			CALCULATE(
+			    SELECTEDVALUE(DimDisease[DiseaseName]),
+			    TOPN(
+			        1,
+			        DimDisease,
+			        [Total Visites],
+			        DESC
+			    )
+			)
+		lineageTag: 7508b76d-1570-4f93-9c73-30f2b30dfc93
+
+	measure 'Readmission Rate %' =
+			
+			DIVIDE(
+			    SUM(FactVisits[Readmitted30Days]),
+			    COUNTROWS(FactVisits),
+			    0
+			)
+		lineageTag: eba16095-e606-4e21-a7fb-42afbaaa5ed1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Emergency visits' = SUM(FactVisits[IsEmergency])
+		formatString: 0
+		lineageTag: 673239c2-4da0-4e21-9f10-dccc7b791a20
+
+	/// MCP orqali yaratilgan test measure
+	measure 'Test Measure' = "Hello from MCP! Total visits: " & FORMAT([Total Visites], "#,0")
+		displayFolder: _Test
+		lineageTag: 66631555-1537-45a5-9104-a7a39bf0856e
+
+	/// dimHospital bo'yicha jami koyka (bed) soni
+	measure 'Total Beds' = SUM(DimHospital[BedCount])
+		formatString: #,0
+		displayFolder: Bed Analysis
+		lineageTag: 9802e65d-62ae-4d87-81b9-153fa39d07f5
+
+	/// Tashkil topgan yil (FoundedYear) bo'ylab koyka quvvatining yig'indi (running total) o'sishi. HospitalType (Xususiy/Davlat) filtrini saqlaydi. Grafikda: X o'qi = FoundedYear, Legend = HospitalType.
+	measure 'Cumulative Beds by Founded Year' =
+			VAR CurrentYear = MAX ( DimHospital[FoundedYear] )
+			RETURN
+			CALCULATE (
+			    [Total Beds],
+			    REMOVEFILTERS ( DimHospital[FoundedYear] ),
+			    DimHospital[FoundedYear] <= CurrentYear
+			)
+		formatString: #,0
+		displayFolder: Bed Analysis
+		lineageTag: d7cfcd3a-9959-4d0c-a13d-2ae164b08d06
+
+	column Column1
+		dataType: string
+		lineageTag: 92c0ec7a-e2c1-4eef-b31a-cc5739539121
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

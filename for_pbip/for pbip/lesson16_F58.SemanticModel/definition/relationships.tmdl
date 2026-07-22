@@ -1,0 +1,43 @@
+relationship 71d0eee1-1200-4dec-8ca5-fa55b7dc6ed3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_78d898f7-a60f-4ea2-8b29-6eaacd78519f.Date
+
+relationship AutoDetected_07dcd21a-41f1-47da-85fe-fab382b6ce77
+	fromColumn: FactVisits.'DiseaseID (FK)'
+	toColumn: DimDisease.'DiseaseID (PK)'
+
+relationship AutoDetected_fdee450b-c52a-42d3-8895-c57f1d754215
+	fromColumn: DimDisease.'SpecialtyID (FK)'
+	toColumn: DimSpecialty.'SpecialtyID (PK)'
+
+relationship AutoDetected_fbe762f9-bb99-426d-bc55-388dfab5c036
+	fromColumn: DimDoctor.'SpecialtyID (FK)'
+	toColumn: DimSpecialty.'SpecialtyID (PK)'
+
+relationship AutoDetected_d4030c1f-8f20-4965-a860-fd411a9591a4
+	fromColumn: FactVisits.'DateKey (FK)'
+	toColumn: DimDate.'DateKey (PK)'
+
+relationship AutoDetected_299505a5-cbc6-4b17-9d0b-3906084125c1
+	isActive: false
+	fromColumn: FactVisits.'DoctorID (FK)'
+	toColumn: DimDoctor.'DoctorID (PK)'
+
+relationship AutoDetected_050d03d1-48e3-4206-aaee-04ffcb44501e
+	fromColumn: DimDoctor.'HospitalID (FK)'
+	toColumn: DimHospital.'HospitalID (PK)'
+
+relationship AutoDetected_0c0a8588-1186-4843-813e-eb7e79f93ef4
+	fromColumn: FactVisits.'HospitalID (FK)'
+	toColumn: DimHospital.'HospitalID (PK)'
+
+relationship AutoDetected_80f46fa7-beab-4f4d-b6ea-d2475c37a243
+	fromColumn: DimHospital.'RegionID (FK)'
+	toColumn: DimRegion.'RegionID (PK)'
+
+relationship AutoDetected_da314405-8057-42df-83e9-799d31b46849
+	isActive: false
+	fromColumn: FactVisits.'RegionID (FK)'
+	toColumn: DimRegion.'RegionID (PK)'
+

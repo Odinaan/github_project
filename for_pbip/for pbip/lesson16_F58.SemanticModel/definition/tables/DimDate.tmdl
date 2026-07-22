@@ -1,0 +1,101 @@
+table DimDate
+	lineageTag: 4d28563f-74db-478c-a148-416028ef8de3
+
+	column 'DateKey (PK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: f4fa94ed-e7ff-467f-abde-7767a949dbc3
+		summarizeBy: none
+		sourceColumn: DateKey (PK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bef8ccbe-e526-4da2-8511-2175cb2e4d4f
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 71d0eee1-1200-4dec-8ca5-fa55b7dc6ed3
+			defaultHierarchy: LocalDateTable_78d898f7-a60f-4ea2-8b29-6eaacd78519f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1165cd42-b706-4ced-87cf-8eedb14f2ada
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: dd50f488-441c-4a4d-ab70-075d56ae512d
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 9debb179-24c2-4994-b4af-be50d3a32ff5
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 930c94b1-4b51-47a6-bedf-d4fc27f04302
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fe89111-3180-407b-b4f8-88c72ef2f2a2
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayName
+		dataType: string
+		lineageTag: c6bbfae0-afcc-4dd2-8ff4-ad16722279e7
+		summarizeBy: none
+		sourceColumn: WeekdayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d681511-1ce2-4579-97bd-a2f605614600
+		summarizeBy: sum
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Acer\Desktop\f57\Power BI\lesson16\medicine_data.xlsx"), null, true),
+				    DimDate_Sheet = Source{[Item="DimDate",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimDate_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DateKey (PK)", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"Day", Int64.Type}, {"WeekdayName", type text}, {"IsWeekend", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

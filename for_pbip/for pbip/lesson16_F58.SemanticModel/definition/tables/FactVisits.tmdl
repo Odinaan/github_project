@@ -1,0 +1,174 @@
+table FactVisits
+	lineageTag: 33451611-60c7-4cdd-921f-5c7c7c677a29
+
+	column 'VisitID (PK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fd87900-6e6d-4658-b04d-059c6c1f146f
+		summarizeBy: sum
+		sourceColumn: VisitID (PK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DateKey (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: f74c87ab-f6ae-4048-8d4a-48301ff4da90
+		summarizeBy: none
+		sourceColumn: DateKey (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RegionID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 11fcdc4b-9889-4294-9aaa-3ec75eccc852
+		summarizeBy: sum
+		sourceColumn: RegionID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HospitalID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0974ea9a-5e16-4172-9ccf-b322a972e459
+		summarizeBy: none
+		sourceColumn: HospitalID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DoctorID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 962e6a8e-e464-4103-914a-96ef42974d4c
+		summarizeBy: sum
+		sourceColumn: DoctorID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DiseaseID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 27da47cc-e425-45da-8184-22d5c207250e
+		summarizeBy: none
+		sourceColumn: DiseaseID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientAge
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ae99c20-6a42-4d9e-b465-7389401dc142
+		summarizeBy: sum
+		sourceColumn: PatientAge
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientGender
+		dataType: string
+		lineageTag: 4e039b52-569c-4ee0-8263-b8cc1a765733
+		summarizeBy: none
+		sourceColumn: PatientGender
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitType
+		dataType: string
+		lineageTag: 250b900d-65ee-4964-9010-38b3b06fb687
+		summarizeBy: none
+		sourceColumn: VisitType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsEmergency
+		dataType: int64
+		formatString: 0
+		lineageTag: 82133559-0624-42d5-903d-ec5e1dd4e290
+		summarizeBy: sum
+		sourceColumn: IsEmergency
+
+		annotation SummarizationSetBy = Automatic
+
+	column TreatmentCost_UZS
+		dataType: int64
+		formatString: 0
+		lineageTag: b48b3c14-4867-445c-9750-94f9fb4b2cc6
+		summarizeBy: sum
+		sourceColumn: TreatmentCost_UZS
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceType
+		dataType: string
+		lineageTag: d38eab8c-6b6a-4d3a-96dd-520e8a8f160b
+		summarizeBy: none
+		sourceColumn: InsuranceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column InsuranceCovered_UZS
+		dataType: int64
+		formatString: 0
+		lineageTag: cdb8fdb3-28f5-4aa2-86cf-e7deb830dfc2
+		summarizeBy: sum
+		sourceColumn: InsuranceCovered_UZS
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitDurationMin
+		dataType: int64
+		formatString: 0
+		lineageTag: b1beb0b9-b055-4f8f-a1ad-7e26015eaef7
+		summarizeBy: sum
+		sourceColumn: VisitDurationMin
+
+		annotation SummarizationSetBy = Automatic
+
+	column WaitingTimeMin
+		dataType: int64
+		formatString: 0
+		lineageTag: 56576057-ca64-4fc9-8d92-7078d31c62b6
+		summarizeBy: sum
+		sourceColumn: WaitingTimeMin
+
+		annotation SummarizationSetBy = Automatic
+
+	column SatisfactionRating
+		dataType: int64
+		formatString: 0
+		lineageTag: f8ae8311-7702-478b-9795-a46b80a6a22a
+		summarizeBy: sum
+		sourceColumn: SatisfactionRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: 0cedf808-d6ff-43fb-9fd5-f72d5efbd08b
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Readmitted30Days
+		dataType: int64
+		formatString: 0
+		lineageTag: 56ebc545-55ef-4512-85a2-a9f0a146774b
+		summarizeBy: sum
+		sourceColumn: Readmitted30Days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactVisits = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Acer\Desktop\f57\Power BI\lesson16\medicine_data.xlsx"), null, true),
+				    FactVisits_Sheet = Source{[Item="FactVisits",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(FactVisits_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"VisitID (PK)", Int64.Type}, {"DateKey (FK)", Int64.Type}, {"RegionID (FK)", Int64.Type}, {"HospitalID (FK)", Int64.Type}, {"DoctorID (FK)", Int64.Type}, {"DiseaseID (FK)", Int64.Type}, {"PatientAge", Int64.Type}, {"PatientGender", type text}, {"VisitType", type text}, {"IsEmergency", Int64.Type}, {"TreatmentCost_UZS", Int64.Type}, {"InsuranceType", type text}, {"InsuranceCovered_UZS", Int64.Type}, {"VisitDurationMin", Int64.Type}, {"WaitingTimeMin", Int64.Type}, {"SatisfactionRating", Int64.Type}, {"Outcome", type text}, {"Readmitted30Days", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

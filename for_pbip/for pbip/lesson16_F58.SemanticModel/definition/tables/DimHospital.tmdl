@@ -1,0 +1,76 @@
+table DimHospital
+	lineageTag: fe7dff98-6f08-465f-9d61-b3bdad4d18e0
+
+	column 'HospitalID (PK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a6485b0-b4e2-492e-921b-ee9e3a655bf8
+		summarizeBy: none
+		sourceColumn: HospitalID (PK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalName
+		dataType: string
+		lineageTag: 6b6cc658-b696-4b1a-aef8-9cc7003971f0
+		summarizeBy: none
+		sourceColumn: HospitalName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RegionID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: d4ee0238-6640-4c4d-92a4-270fd5a34513
+		summarizeBy: none
+		sourceColumn: RegionID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalType
+		dataType: string
+		lineageTag: 807c1f75-1618-4689-a99c-3d43b5560749
+		summarizeBy: none
+		sourceColumn: HospitalType
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalCategory
+		dataType: string
+		lineageTag: 19b88043-f50d-44cb-b59e-a0e6e4d874d4
+		summarizeBy: none
+		sourceColumn: HospitalCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column BedCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 24e4a539-448c-480b-8a1d-761c20c1fde6
+		summarizeBy: sum
+		sourceColumn: BedCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column FoundedYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e669d37-5467-48aa-8b11-aec6a18ad6d4
+		summarizeBy: sum
+		sourceColumn: FoundedYear
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimHospital = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Acer\Desktop\f57\Power BI\lesson16\medicine_data.xlsx"), null, true),
+				    DimHospital_Sheet = Source{[Item="DimHospital",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimHospital_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"HospitalID (PK)", Int64.Type}, {"HospitalName", type text}, {"RegionID (FK)", Int64.Type}, {"HospitalType", type text}, {"HospitalCategory", type text}, {"BedCount", Int64.Type}, {"FoundedYear", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

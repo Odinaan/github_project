@@ -1,0 +1,76 @@
+table DimDoctor
+	lineageTag: a704b39d-48ac-4fde-876a-c362a467a7b4
+
+	column 'DoctorID (PK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c53cc3a-d19e-455e-897e-0fbfd49db7a3
+		summarizeBy: sum
+		sourceColumn: DoctorID (PK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoctorName
+		dataType: string
+		lineageTag: 2f335a16-8000-45ab-aac8-bfb7bd18383e
+		summarizeBy: none
+		sourceColumn: DoctorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 3d858249-f52b-4382-a354-e7e5082766d4
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SpecialtyID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 06f97e9c-1bad-4d44-99af-58f647bee83d
+		summarizeBy: none
+		sourceColumn: SpecialtyID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HospitalID (FK)'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee6de1c8-cc5e-4155-9ce9-b1d0c005e603
+		summarizeBy: none
+		sourceColumn: HospitalID (FK)
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExperienceYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 1365cc1f-31a3-44d9-8d32-cf56494c56ef
+		summarizeBy: sum
+		sourceColumn: ExperienceYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: ace9baa8-9c79-4e8e-ac0e-0070ac8b778d
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDoctor = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Acer\Desktop\f57\Power BI\lesson16\medicine_data.xlsx"), null, true),
+				    DimDoctor_Sheet = Source{[Item="DimDoctor",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DimDoctor_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DoctorID (PK)", Int64.Type}, {"DoctorName", type text}, {"Gender", type text}, {"SpecialtyID (FK)", Int64.Type}, {"HospitalID (FK)", Int64.Type}, {"ExperienceYears", Int64.Type}, {"Category", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
